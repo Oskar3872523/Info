@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style der 2000er</title>
+<meta name="claude:search" content="Eine bunte Y2K-Website über den Style der 2000er Jahre mit mehreren Seiten: Start, Mode, Frisuren, Accessoires und ein Look-Baukasten. Man klickt sich über Navigation und Weiter-Buttons von Seite zu Seite. Glänzender Chrom-, Pink- und Babyblau-Look wie eine frühe 2000er Fanseite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: verspielt, glitzernd, nostalgisch – wie eine Fanseite von 2003
+   IDEA: ein Teen-Magazin / Klapphandy-Menü, durch das man sich klickt
+   PICTURE: gezeichnete Figuren & Frisuren-Köpfe in Chrom-Rahmen
+   COLOUR and TYPE: Hot Pink, Babyblau, Chrom-Silber; Audiowide + Nunito
+   LAYOUT: feste Kopfzeile mit Tabs, je Seite ein großes Bild-Feld, Karten-Raster, Weiter-Button */
+:root{color-scheme:light dark;--bg:light-dark(#fff0f8,#1a0b22);--ink:light-dark(#2a0f33,#ffe9f6);--pink:#ff3ea5;--blue:light-dark(#4fc3f7,#7fd8ff);--lila:light-dark(#c9a8ff,#8f6bd6);--card:light-dark(#ffffff,#2a1538);--soft:light-dark(#ffd6ec,#3b1d4d);--chrome:linear-gradient(180deg,#fff 0%,#c9ccd6 45%,#8d93a3 55%,#e8eaf0 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Audiowide,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,a.btn{font:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--pink);color:#fff;box-shadow:0 3px 0 #c2137a}
+.hd{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(5vw,16px)}
+.logo{font-family:Audiowide,sans-serif;font-size:22px;color:#fff;text-decoration:none;text-shadow:2px 2px 0 #c2137a}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:900;font-size:15px}
+nav a[aria-current=page]{background:var(--chrome);color:#2a0f33;box-shadow:inset 0 -2px 0 #6c7180}
+nav a:hover{background:rgba(255,255,255,.2)}
+.ticker{background:#2a0f33;color:#ffe9f6;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ticker span{display:inline-block;padding:6px 0;animation:run 28s linear infinite}
+@keyframes run{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+</style>
+<header>
+  <div class="hd">
+    <a class="logo" href="#start">✦ Y2K Style ✦</a>
+    <nav id="nav" aria-label="Seiten">
+      <a href="#start">Start</a>
+      <a href="#mode">Mode</a>
+      <a href="#frisuren">Frisuren</a>
+      <a href="#accessoires">Accessoires</a>
+      <a href="#baukasten">Look-Baukasten</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><span>★ Willkommen in den 2000ern ★ Low-Rise-Jeans ★ Frosted Tips ★ Butterfly-Clips ★ Klapphandy ★ Lipgloss ★ Trucker Caps ★ Juicy-Trainingsanzug ★ MSN-Status: bin am Stylen ★</span></div>
+</header>
+
+<style>
+.page{display:none}.page.on{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.frame{background:var(--chrome);padding:10px;border-radius:28px;box-shadow:0 10px 30px rgba(194,19,122,.25)}
+.frame>div{background:linear-gradient(160deg,var(--blue),var(--lila) 60%,var(--pink));border-radius:20px;aspect-ratio:4/3.4;position:relative;overflow:hidden}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.lead{font-size:19px;max-width:60ch}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 14px;font-weight:900;font-size:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:0 24px;font-weight:900;text-decoration:none;box-shadow:0 4px 0 #c2137a;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--chrome);color:#2a0f33;box-shadow:0 4px 0 #6c7180}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--soft)}
+.card p{margin:.3em 0 0}
+.card .tag{font-size:13px;font-weight:900;color:var(--pink)}
+.next{margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .frame{order:-1}}
+</style>
+
+<main>
+<!-- START -->
+<section class="page band" id="p-start">
+  <div class="wrap hero">
+    <div>
+      <span class="pill">Zeitreise ins Jahr 2000–2009</span>
+      <h1>Der Style der 2000er</h1>
+      <p class="lead">Glitzer, Chrom und ganz viel Pink: Die 2000er waren laut, verspielt und ein bisschen drüber. Klick dich durch die Seiten und entdecke Mode, Frisuren und Accessoires – und bau dir am Ende deinen eigenen Y2K-Look.</p>
+      <div class="row">
+        <a class="btn" href="#mode">Los geht's: Mode ➜</a>
+        <a class="btn alt" href="#frisuren">Zu den Frisuren</a>
+      </div>
+    </div>
+    <div class="frame"><div>
+      <svg viewBox="0 0 400 340" aria-label="Gezeichnete Figur im 2000er-Outfit mit Klapphandy">
+        <g fill="#fff" opacity=".7"><path d="M60 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M340 80l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M320 260l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M70 250l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+        <ellipse cx="200" cy="330" rx="90" ry="10" fill="#2a0f33" opacity=".2"/>
+        <!-- Beine / Jeans -->
+        <path d="M168 200h64l8 125h-30l-10-100-10 100h-30z" fill="#3d6fd1"/>
+        <path d="M168 200h64v12h-64z" fill="#5b8bea"/>
+        <!-- Top -->
+        <path d="M172 128q28-14 56 0l6 72h-68z" fill="#ff3ea5"/>
+        <rect x="170" y="188" width="60" height="12" fill="#f4c7a6"/>
+        <text x="200" y="168" text-anchor="middle" font-family="Audiowide" font-size="13" fill="#fff">BABE</text>
+        <!-- Arme -->
+        <path d="M172 132l-22 60 10 4 24-52z" fill="#f4c7a6"/>
+        <path d="M228 132l26 44-8 6-26-38z" fill="#f4c7a6"/>
+        <!-- Handy -->
+        <rect x="244" y="150" width="20" height="34" rx="4" fill="#c9ccd6" stroke="#6c7180" stroke-width="2"/>
+        <rect x="248" y="155" width="12" height="10" fill="#7fd8ff"/>
+        <!-- Kopf -->
+        <rect x="192" y="110" width="16" height="16" fill="#f4c7a6"/>
+        <circle cx="200" cy="92" r="26" fill="#f4c7a6"/>
+        <path d="M172 92q0-36 28-36t28 36q-4-18-28-20-24 2-28 20z" fill="#e8b84a"/>
+        <path d="M174 90q-6 40 4 60M226 90q6 40-4 60" stroke="#e8b84a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <!-- Butterfly clips -->
+        <g fill="#7fd8ff"><path d="M184 66l-8-6v12z"/><path d="M184 66l8-6v12z"/></g>
+        <g fill="#c9a8ff"><path d="M214 64l-8-6v12z"/><path d="M214 64l8-6v12z"/></g>
+        <!-- Sonnenbrille -->
+        <rect x="182" y="86" width="16" height="9" rx="3" fill="#ff3ea5" opacity=".85"/>
+        <rect x="202" y="86" width="16" height="9" rx="3" fill="#ff3ea5" opacity=".85"/>
+        <path d="M198 90h4" stroke="#2a0f33" stroke-width="2"/>
+        <path d="M194 106q6 4 12 0" stroke="#c2137a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div></div>
+  </div>
+  <div class="wrap">
+    <h2 style="margin-top:48px">Was die 2000er ausmacht</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">Stimmung</span><h3>Zukunft & Glanz</h3><p>Nach der Jahrtausendwende war alles „futuristisch“: Metallic-Stoffe, Chrom, Glitzer und Plastik in Bonbonfarben.</p></div>
+      <div class="card"><span class="tag">Musik & TV</span><h3>Pop überall</h3><p>Popstars, Musikvideos und Reality-TV bestimmten, was man trug. Was im Video lief, war am nächsten Tag auf dem Schulhof.</p></div>
+      <div class="card"><span class="tag">Technik</span><h3>Klapphandy & MP3</h3><p>Handys wurden zum Accessoire – mit Strass, Anhängern und Klingeltönen. Dazu der MP3-Player mit weißen Kopfhörern.</p></div>
+      <div class="card"><span class="tag">Motto</span><h3>Mehr ist mehr</h3><p>Lagen über Lagen, Logos, Sprüche-Shirts, Haarspangen in Massen. Dezent war gestern.</p></div>
+    </div>
+    <div class="next"><span></span><a class="btn" href="#mode">Weiter zu Mode ➜</a></div>
+  </div>
+</section>
+
+<!-- MODE -->
+<section class="page band" id="p-mode">
+  <div class="wrap">
+    <span class="pill">Seite 2 von 5</span>
+    <h1>Mode der 2000er</h1>
+    <p class="lead">Die Klassiker, die man in jedem Kleiderschrank fand. Tipp: Auf eine Karte tippen, um zu sehen, wie man sie heute trägt.</p>
+    <div class="grid" id="modeGrid"></div>
+    <div class="next"><a class="btn alt" href="#start">⬅ Zurück</a><a class="btn" href="#frisuren">Weiter zu Frisuren ➜</a></div>
+  </div>
+</section>
+
+<style>
+.flip{cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit}
+.flip .now{display:none;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:14px;font-size:15px}
+.flip[aria-expanded=true] .now{display:block}
+.sw{display:flex;gap:6px;margin:10px 0 4px}.sw i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+.head{display:block;width:100%;height:150px;background:var(--soft);border-radius:16px;margin-bottom:12px}
+</style>
+
+<!-- FRISUREN -->
+<section class="page band" id="p-frisuren">
+  <div class="wrap">
+    <span class="pill">Seite 3 von 5</span>
+    <h1>Frisuren der 2000er</h1>
+    <p class="lead">Von Frosted Tips bis Zickzack-Scheitel: Diese Hairstyles waren überall. Bei jeder Frisur steht, wie du sie nachmachst.</p>
+    <div class="grid" id="hairGrid"></div>
+    <div class="next"><a class="btn alt" href="#mode">⬅ Zurück</a><a class="btn" href="#accessoires">Weiter zu Accessoires ➜</a></div>
+  </div>
+</section>
+
+<!-- ACCESSOIRES -->
+<section class="page band" id="p-accessoires">
+  <div class="wrap">
+    <span class="pill">Seite 4 von 5</span>
+    <h1>Accessoires</h1>
+    <p class="lead">Ohne Extras war ein 2000er-Look nicht fertig. Je mehr, desto besser!</p>
+    <div class="grid" id="accGrid"></div>
+    <div class="next"><a class="btn alt" href="#frisuren">⬅ Zurück</a><a class="btn" href="#baukasten">Weiter zum Look-Baukasten ➜</a></div>
+  </div>
+</section>
+
+<style>
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px);align-items:start;margin-top:24px}
+.pick h3{margin-top:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--pink);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font-weight:700;font-size:15px}
+.opts button[aria-pressed=true]{background:var(--pink);color:#fff}
+.result{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--soft);margin-top:18px}
+.result b{color:var(--pink)}
+@media(max-width:700px){.builder{grid-template-columns:1fr}}
+</style>
+
+<!-- BAUKASTEN -->
+<section class="page band" id="p-baukasten">
+  <div class="wrap">
+    <span class="pill">Seite 5 von 5</span>
+    <h1>Dein Y2K-Look</h1>
+    <p class="lead">Wähle Oberteil, Hose, Frisur und Accessoire – und sieh sofort, wie dein Outfit aussieht.</p>
+    <div class="builder">
+      <div class="frame"><div><svg id="doll" viewBox="0 0 400 340" aria-label="Dein zusammengestellter Look"></svg></div></div>
+      <div class="pick">
+        <h3>Oberteil</h3><div class="opts" data-k="top"></div>
+        <h3>Hose / Rock</h3><div class="opts" data-k="bottom"></div>
+        <h3>Frisur</h3><div class="opts" data-k="hair"></div>
+        <h3>Accessoire</h3><div class="opts" data-k="acc"></div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="row"><button class="btn alt" id="rnd" type="button">🎲 Zufallslook</button></div>
+      </div>
+    </div>
+    <div class="next"><a class="btn alt" href="#accessoires">⬅ Zurück</a><a class="btn" href="#start">Zurück zum Start ✦</a></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#2a0f33;color:#ffe9f6;text-align:center;padding:22px 16px;font-size:14px}
+</style>
+<footer>✦ Made with Glitzer ✦ Eine kleine Zeitreise in die 2000er ✦ Best viewed in 1024×768 ;) ✦</footer>
+
+<script>
+{
+const mode=[
+ {n:"Low-Rise-Jeans",t:"Hosen",c:["#3d6fd1","#9fc0ff"],d:"Superniedriger Bund, oft mit Bootcut oder Schlag. Gerne mit sichtbarem Gürtel mit großer Schnalle.",h:"Heute eher Mid-Rise mit weitem Bein – mit kurzem Top bleibt der Y2K-Vibe."},
+ {n:"Samt-Trainingsanzug",t:"Komplett-Look",c:["#ff3ea5","#c9a8ff"],d:"Velours-Jacke und -Hose in Pink, Babyblau oder Lila, oft mit Glitzerschrift auf dem Po.",h:"Nur die Jacke zu Jeans oder die Hose zu einem schlichten Shirt kombinieren."},
+ {n:"Baby-Tee mit Spruch",t:"Oberteile",c:["#ffffff","#ff3ea5"],d:"Kleine, enge T-Shirts mit frechen Sprüchen oder Glitzer-Aufdruck wie „Princess“ oder „Angel“.",h:"Zu weiten Cargohosen tragen – der Kontrast sieht modern aus."},
+ {n:"Kleid über Jeans",t:"Layering",c:["#c9a8ff","#3d6fd1"],d:"Ein Sommerkleid oder Tunika-Top über einer Jeans – typisch Mitte der 2000er.",h:"Funktioniert mit langem Slip-Dress über Straight-Leg-Jeans."},
+ {n:"Cargohosen",t:"Hosen",c:["#8a8f5a","#d8cba8"],d:"Weit, mit vielen Taschen – oft tief sitzend und mit Tanktop kombiniert.",h:"In Khaki oder Schwarz mit engem Top und Sneakern."},
+ {n:"Mini-Jeansrock",t:"Röcke",c:["#5b8bea","#ffffff"],d:"Kurzer Jeansrock, manchmal mit ausgefranstem Saum, zu Ugg-Boots oder Flip-Flops.",h:"Mit Strumpfhose und Chunky-Sneakern oder Stiefeln."},
+ {n:"Camouflage & Metallic",t:"Muster",c:["#6b7b3a","#c9ccd6"],d:"Tarnmuster und silberne Glanzstoffe – der Futurismus der Jahrtausendwende.",h:"Ein Metallic-Teil reicht, Rest schlicht halten."},
+ {n:"Weite Hip-Hop-Styles",t:"Street",c:["#2a0f33","#ffffff"],d:"Übergroße Trikots, weite Jeans, Bandanas und frische Sneaker.",h:"Oversize-Shirt mit Baggy-Jeans ist heute wieder voll im Trend."}
+];
+const hair=[
+ {n:"Frosted Tips",t:"Boyband-Look",s:"tips",d:"Kurze, stachelige Haare mit blondierten Spitzen – das Markenzeichen vieler Boybands.",h:"Haare mit Gel nach oben zupfen, Spitzen mit Haarkreide oder Spray aufhellen (keine Bleiche nötig)."},
+ {n:"Zickzack-Scheitel",t:"Schulhof-Klassiker",s:"zig",d:"Ein Scheitel im Zickzack, oft mit kleinen Spangen links und rechts.",h:"Mit dem Kammstiel im Zickzack von vorne nach hinten ziehen, dann glatt kämmen."},
+ {n:"Butterfly-Clips",t:"Spangen-Look",s:"clips",d:"Viele kleine, bunte Schmetterlingsspangen – oft mit kleinen gedrehten Strähnen.",h:"Kleine Strähnen vorne zurückdrehen und mit 4–8 Clips feststecken."},
+ {n:"Emo-Pony",t:"Scene / Emo",s:"emo",d:"Langer, schräger Pony über einem Auge, oft schwarz mit bunten Strähnen.",h:"Pony seitlich glatt föhnen, mit Glätteisen über die Stirn legen."},
+ {n:"Gestufter Shag",t:"Volumen",s:"shag",d:"Viele Stufen, nach außen gefönt, mit Volumen am Oberkopf.",h:"Rundbürste und Föhn, Spitzen nach außen drehen."},
+ {n:"Hoher Pferdeschwanz",t:"Pop-Star",s:"pony",d:"Glatt nach hinten gekämmt, ganz hoch gebunden, oft mit Strähnchen.",h:"Mit Gel glatt kämmen, hoch zusammenbinden, Haargummi mit einer Strähne umwickeln."},
+ {n:"Dutt mit Stäbchen",t:"Messy",s:"bun",d:"Ein lockerer Knoten, gehalten mit Ess- oder Haarstäbchen, einzelne Strähnen hängen raus.",h:"Haare verdrehen, Dutt formen, zwei Stäbchen kreuzen – vorne zwei Strähnen rausziehen."},
+ {n:"Cornrows",t:"Geflochten",s:"rows",d:"Eng am Kopf geflochtene Reihen – sehr beliebt in der Hip-Hop-Szene.",h:"Am besten vom Profi flechten lassen, hält dann mehrere Wochen."}
+];
+const acc=[
+ {n:"Klapphandy mit Anhänger",t:"Technik",d:"Strass-Sticker, Handy-Anhänger und ein lustiger Klingelton – das Handy war Teil des Outfits."},
+ {n:"Trucker Cap",t:"Kopf",d:"Netz-Cap mit großem Schriftzug vorne, oft schräg oder weit hinten getragen."},
+ {n:"Getönte Sonnenbrille",t:"Augen",d:"Kleine, ovale oder riesige Gläser in Pink, Gelb oder Blau – auch drinnen."},
+ {n:"Lipgloss",t:"Make-up",d:"Extrem glänzend, oft mit Glitzer und Geschmack. Dazu Glitzer-Lidschatten in Hellblau."},
+ {n:"Nietengürtel",t:"Gürtel",d:"Breiter Gürtel mit Nieten oder großer Strass-Schnalle, locker auf der Hüfte."},
+ {n:"Baguette-Tasche",t:"Taschen",d:"Kleine Tasche, die eng unter dem Arm getragen wird – oft mit Logo-Muster."},
+ {n:"Armstulpen & Schweißbänder",t:"Arme",d:"Bunte Stulpen, Gummiarmbänder in allen Farben und Schweißbänder am Handgelenk."},
+ {n:"Plateau-Flip-Flops & Uggs",t:"Schuhe",d:"Dicke Plateau-Sohlen im Sommer, flauschige Stiefel im Winter – auch zum Minirock."}
+];
+
+const skin="#f4c7a6";
+const hairSvg=(s,col="#e8b84a")=>{
+  const face=`<circle cx="100" cy="82" r="34" fill="${skin}"/><circle cx="88" cy="82" r="3" fill="#2a0f33"/><circle cx="112" cy="82" r="3" fill="#2a0f33"/><path d="M92 98q8 6 16 0" stroke="#c2137a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="90" y="112" width="20" height="16" fill="${skin}"/><path d="M60 150q40-30 80 0z" fill="#ff3ea5"/>`;
+  const m={
+   tips:`${face}<path d="M64 76l4-30 8 16 6-24 8 18 10-26 8 24 10-20 4 22 10-12 2 32q-36-20-70 0z" fill="#6b4520"/><path d="M68 46l8 16 6-24 8 18 10-26 8 24 10-20 4 22 10-12" stroke="#fff3a6" stroke-width="7" fill="none" stroke-linejoin="round"/>`,
+   zig:`<path d="M60 80q-4 50 10 70h60q14-20 10-70z" fill="#3b2410"/>${face}<path d="M64 80q0-40 36-40t36 40q-10-26-36-26t-36 26z" fill="#3b2410"/><path d="M100 42l-6 6 6 6-6 6" stroke="${skin}" stroke-width="3" fill="none"/><rect x="72" y="58" width="12" height="5" rx="2" fill="#7fd8ff"/><rect x="116" y="58" width="12" height="5" rx="2" fill="#c9a8ff"/>`,
+   clips:`<path d="M60 80q-4 50 10 70h60q14-20 10-70z" fill="${col}"/>${face}<path d="M64 80q0-40 36-40t36 40q-10-26-36-26t-36 26z" fill="${col}"/>${[[72,58,"#7fd8ff"],[86,48,"#ff3ea5"],[114,48,"#c9a8ff"],[128,58,"#7fd8ff"]].map(([x,y,c])=>`<g fill="${c}"><path d="M${x} ${y}l-7-5v10z"/><path d="M${x} ${y}l7-5v10z"/></g>`).join("")}`,
+   emo:`<path d="M60 80q-4 50 10 70h60q14-20 10-70z" fill="#141018"/>${face}<path d="M62 84q0-46 40-46t36 40l-8-6q-20 4-36 30-14 4-32-18z" fill="#141018"/><path d="M120 46q10 10 14 26" stroke="#ff3ea5" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+   shag:`<path d="M56 80q-8 40 4 64l16-10 10 14 14-10 14 10 10-14 16 10q12-24 4-64z" fill="#a0522d"/>${face}<path d="M62 82q0-44 38-44t38 44q-6-10-14-14l-6 10-10-14-8 12-8-12-10 14-6-10q-8 4-14 14z" fill="#a0522d"/>`,
+   pony:`<path d="M126 40q40 0 30 70-6-40-26-50z" fill="${col}"/>${face}<path d="M66 76q0-36 34-36t34 36q-12-28-34-28t-34 28z" fill="${col}"/><circle cx="128" cy="44" r="6" fill="#ff3ea5"/>`,
+   bun:`<circle cx="100" cy="38" r="18" fill="#6b4520"/><path d="M80 22l40 30M120 22l-40 30" stroke="#2a0f33" stroke-width="4" stroke-linecap="round"/>${face}<path d="M66 78q0-34 34-34t34 34q-12-24-34-24t-34 24z" fill="#6b4520"/><path d="M70 80q-4 20 2 34M130 80q4 20-2 34" stroke="#6b4520" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+   rows:`${face.replace(skin,"#8d5a3b").replace(`fill="${skin}"/><path d="M60`,`fill="#8d5a3b"/><path d="M60`)}<path d="M66 78q0-38 34-38t34 38q-12-24-34-24t-34 24z" fill="#1c120c"/>${[76,88,100,112,124].map(x=>`<path d="M${x} ${x==100?44:50}q${(x-100)/6} 14 ${(x-100)/3} 28" stroke="#3a2618" stroke-width="2" stroke-dasharray="3 3" fill="none"/>`).join("")}`
+  };
+  return `<svg class="head" viewBox="0 0 200 150" aria-hidden="true">${m[s]}</svg>`;
+};
+
+document.getElementById("modeGrid").innerHTML=mode.map((x,i)=>`<button class="card flip" type="button" aria-expanded="false"><span class="tag">${x.t}</span><h3>${x.n}</h3><div class="sw">${x.c.map(c=>`<i style="background:${c}"></i>`).join("")}</div><p>${x.d}</p><div class="now"><b>So trägst du's heute:</b> ${x.h}</div></button>`).join("");
+document.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")));
+document.getElementById("hairGrid").innerHTML=hair.map(x=>`<div class="card">${hairSvg(x.s)}<span class="tag">${x.t}</span><h3>${x.n}</h3><p>${x.d}</p><p style="margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:14px;font-size:15px"><b>Nachmachen:</b> ${x.h}</p></div>`).join("");
+document.getElementById("accGrid").innerHTML=acc.map(x=>`<div class="card"><span class="tag">${x.t}</span><h3>${x.n}</h3><p>${x.d}</p></div>`).join("");
+
+/* Baukasten */
+const B={
+ top:[["Baby-Tee Pink","#ff3ea5"],["Samtjacke Lila","#a77bf0"],["Tanktop Weiß","#ffffff"],["Trikot Blau","#2f6fde"]],
+ bottom:[["Low-Rise-Jeans","jeans"],["Mini-Jeansrock","skirt"],["Cargohose","cargo"],["Samthose Pink","velour"]],
+ hair:[["Butterfly-Clips","clips"],["Hoher Zopf","pony"],["Emo-Pony","emo"],["Frosted Tips","tips"]],
+ acc:[["Klapphandy","phone"],["Trucker Cap","cap"],["Pinke Sonnenbrille","shades"],["Nietengürtel","belt"]]
+};
+const sel={top:0,bottom:0,hair:0,acc:0};
+document.querySelectorAll(".opts").forEach(o=>{const k=o.dataset.k;o.innerHTML=B[k].map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${v[0]}</button>`).join("");o.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel[k]=+b.dataset.i;draw()})});
+const doll=document.getElementById("doll");
+function draw(){
+  document.querySelectorAll(".opts").forEach(o=>o.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===sel[o.dataset.k])));
+  const top=B.top[sel.top][1],bt=B.bottom[sel.bottom][1],hr=B.hair[sel.hair][1],ac=B.acc[sel.acc][1];
+  const legs={jeans:`<path d="M168 200h64l8 125h-30l-10-100-10 100h-30z" fill="#3d6fd1"/>`,
+   skirt:`<path d="M170 200h60l8 44h-76z" fill="#5b8bea"/><rect x="176" y="244" width="16" height="70" fill="${skin}"/><rect x="208" y="244" width="16" height="70" fill="${skin}"/><rect x="172" y="290" width="24" height="34" rx="8" fill="#d8b48a"/><rect x="204" y="290" width="24" height="34" rx="8" fill="#d8b48a"/>`,
+   cargo:`<path d="M164 200h72l12 125h-36l-12-100-12 100h-36z" fill="#8a8f5a"/><rect x="166" y="250" width="16" height="20" fill="#6f7446"/><rect x="218" y="250" width="16" height="20" fill="#6f7446"/>`,
+   velour:`<path d="M168 200h64l8 125h-30l-10-100-10 100h-30z" fill="#ff7cc0"/><path d="M174 200l-4 125M226 200l4 125" stroke="#fff" stroke-width="3"/>`}[bt];
+  const hairB={clips:`<path d="M174 90q-6 40 4 60M226 90q6 40-4 60" stroke="#e8b84a" stroke-width="10" fill="none" stroke-linecap="round"/>`,pony:`<path d="M222 70q36 4 26 70-4-40-20-56z" fill="#e8b84a"/>`,emo:`<path d="M174 90q-6 34 2 50M226 90q6 34-2 50" stroke="#141018" stroke-width="12" fill="none" stroke-linecap="round"/>`,tips:``}[hr];
+  const hairF={clips:`<path d="M172 92q0-36 28-36t28 36q-4-18-28-20-24 2-28 20z" fill="#e8b84a"/><g fill="#7fd8ff"><path d="M184 66l-8-6v12z"/><path d="M184 66l8-6v12z"/></g><g fill="#c9a8ff"><path d="M214 64l-8-6v12z"/><path d="M214 64l8-6v12z"/></g>`,
+   pony:`<path d="M174 88q0-32 26-32t26 32q-6-20-26-22-20 2-26 22z" fill="#e8b84a"/><circle cx="222" cy="68" r="5" fill="#ff3ea5"/>`,
+   emo:`<path d="M172 94q0-40 30-40t26 34l-6-4q-14 2-26 22-10 2-24-12z" fill="#141018"/><path d="M216 60q8 8 10 20" stroke="#ff3ea5" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+   tips:`<path d="M174 86l2-24 6 12 4-18 6 14 8-20 6 18 8-16 2 18 8-8 0 24q-24-14-50 0z" fill="#6b4520"/><path d="M176 62l6 12 4-18 6 14 8-20 6 18 8-16 2 18 8-8" stroke="#fff3a6" stroke-width="5" fill="none" stroke-linejoin="round"/>`}[hr];
+  const accS={phone:`<rect x="244" y="150" width="20" height="34" rx="4" fill="#c9ccd6" stroke="#6c7180" stroke-width="2"/><rect x="248" y="155" width="12" height="10" fill="#7fd8ff"/><circle cx="256" cy="192" r="4" fill="#ff3ea5"/>`,
+   cap:`<path d="M170 76q0-28 30-28t30 28z" fill="#fff"/><path d="M170 76q30-8 60 0" stroke="#ff3ea5" stroke-width="4" fill="none"/><path d="M184 52h32v18h-32z" fill="#ff3ea5" opacity=".9"/><path d="M226 74l24 4-24 4z" fill="#fff"/>`,
+   shades:`<rect x="182" y="86" width="16" height="9" rx="3" fill="#ff3ea5" opacity=".85"/><rect x="202" y="86" width="16" height="9" rx="3" fill="#ff3ea5" opacity=".85"/><path d="M198 90h4" stroke="#2a0f33" stroke-width="2"/>`,
+   belt:`<rect x="166" y="196" width="68" height="10" fill="#2a0f33"/>${[172,182,192,212,222].map(x=>`<circle cx="${x}" cy="201" r="2" fill="#c9ccd6"/>`).join("")}<rect x="194" y="193" width="14" height="16" rx="3" fill="#c9ccd6"/>`}[ac];
+  const txt=top==="#ffffff"?"#ff3ea5":"#fff";
+  doll.innerHTML=`<g fill="#fff" opacity=".7"><path d="M60 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M340 80l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M320 260l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g><ellipse cx="200" cy="330" rx="90" ry="10" fill="#2a0f33" opacity=".2"/>${hairB}${legs}<path d="M172 128q28-14 56 0l6 72h-68z" fill="${top}" stroke="#0001"/><text x="200" y="168" text-anchor="middle" font-family="Audiowide" font-size="12" fill="${txt}">Y2K</text><path d="M172 132l-22 60 10 4 24-52z" fill="${skin}"/><path d="M228 132l26 44-8 6-26-38z" fill="${skin}"/><rect x="192" y="110" width="16" height="16" fill="${skin}"/><circle cx="200" cy="92" r="26" fill="${skin}"/><path d="M194 106q6 4 12 0" stroke="#c2137a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="191" cy="90" r="2.5" fill="#2a0f33"/><circle cx="209" cy="90" r="2.5" fill="#2a0f33"/>${hairF}${accS}`;
+  document.getElementById("result").innerHTML=`Dein Look: <b>${B.top[sel.top][0]}</b> + <b>${B.bottom[sel.bottom][0]}</b>, Frisur <b>${B.hair[sel.hair][0]}</b> und <b>${B.acc[sel.acc][0]}</b>. Totally 2000er! ✦`;
+}
+document.getElementById("rnd").addEventListener("click",()=>{for(const k in B)sel[k]=Math.floor(Math.random()*B[k].length);draw()});
+draw();
+
+/* Seiten-Routing */
+const pages=["start","mode","frisuren","accessoires","baukasten"];
+function route(){
+  const h=location.hash.slice(1);const p=pages.includes(h)?h:"start";
+  pages.forEach(x=>document.getElementById("p-"+x).classList.toggle("on",x===p));
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
